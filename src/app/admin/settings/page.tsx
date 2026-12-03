@@ -167,7 +167,7 @@ export default function SettingsPage() {
               {
                 icon: <Database className="h-4 w-4" />,
                 title: "3 · Database",
-                text: "Entries are stored in your MongoDB collections and appear here instantly.",
+                text: "Website submissions are stored in MongoDB. The dashboard reads them directly; GET /api/admin/dashboard also returns a protected summary for signed-in admins.",
               },
             ].map((step) => (
               <div
