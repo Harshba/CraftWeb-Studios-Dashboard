@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 640" width="600" height="640">
+  <defs>
+    <linearGradient id="frame" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.5" stop-color="#4f7cff"/>
+      <stop offset="1" stop-color="#c026d3"/>
+    </linearGradient>
+    <linearGradient id="lap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="pill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#c026d3"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <rect width="600" height="640" fill="#0a0f22"/>
+
+  <!-- Icon mark -->
+  <g transform="translate(162.2 17.2) scale(2.756)">
+    <rect x="9" y="9" width="82" height="82" rx="21" fill="none" stroke="url(#frame)" stroke-width="6" opacity="0.7" filter="url(#glow)"/>
+    <rect x="9" y="9" width="82" height="82" rx="21" fill="none" stroke="url(#frame)" stroke-width="4.5"/>
+    <g fill="none" stroke="url(#lap)" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="35" y="30" width="30" height="23" rx="4"/>
+      <path d="M30.5 59 H69.5 L74 67.5 H26 Z"/>
+    </g>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="300" y="368" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="92" font-weight="800">
+    <tspan fill="#ffffff">Craft</tspan><tspan fill="url(#word)">Web</tspan>
+  </text>
+
+  <!-- STUDIOS pill -->
+  <rect x="188" y="396" width="224" height="54" rx="27" fill="#0a0f22" stroke="url(#pill)" stroke-width="5"/>
+  <text x="306" y="432" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="10" fill="#ffffff">STUDIOS</text>
+
+  <!-- Tagline -->
+  <text x="300" y="524" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#cbd5e1">Custom High-Converting Websites</text>
+  <text x="300" y="578" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="7" fill="#64748b">IDEAS   |   WEBSITES   |   REAL IMPACT</text>
+</svg>
