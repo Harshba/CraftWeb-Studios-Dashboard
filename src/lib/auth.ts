@@ -5,7 +5,12 @@ const COOKIE_NAME = "cws_admin";
 const MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
 function sessionSecret(): string {
-  return process.env.ADMIN_SESSION_SECRET || "craftweb-studios-admin-session-secret";
+  const secret = process.env.ADMIN_SESSION_SECRET;
+  if (secret) return secret;
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("ADMIN_SESSION_SECRET must be configured in production");
+  }
+  return "craftweb-studios-admin-session-secret";
 }
 
 export async function sessionToken(): Promise<string> {
@@ -19,6 +24,7 @@ export function sessionCookieHeader(token?: string): string {
     "Path=/",
     "HttpOnly",
     "SameSite=Lax",
+    ...(process.env.NODE_ENV === "production" ? ["Secure"] : []),
     `Max-Age=${MAX_AGE_SECONDS}`,
   ].join("; ");
 }
@@ -43,7 +49,9 @@ export async function isAuthed(): Promise<boolean> {
 }
 
 export function adminPassword(): string {
-  return process.env.ADMIN_PASSWORD || "craftweb2026";
+  const password = process.env.ADMIN_PASSWORD;
+  if (password) return password;
+  return process.env.NODE_ENV === "production" ? "" : "craftweb2026";
 }
 
 export function adminUsername(): string {
