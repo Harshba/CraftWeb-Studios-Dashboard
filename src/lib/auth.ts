@@ -55,9 +55,19 @@ export function adminPassword(): string {
 }
 
 export function adminUsername(): string {
-  return process.env.ADMIN_USERNAME || "admin@craftwebstudios.in";
+  return process.env.ADMIN_USERNAME ||
+    (process.env.NODE_ENV === "production" ? "" : "admin@craftwebstudios.in");
 }
 
 export function isAdminPasswordDefault(): boolean {
-  return !process.env.ADMIN_PASSWORD;
+  return process.env.NODE_ENV !== "production" && !process.env.ADMIN_PASSWORD;
+}
+
+export function hasAdminAuthConfiguration(): boolean {
+  const configured = Boolean(
+    process.env.ADMIN_USERNAME?.trim() &&
+      process.env.ADMIN_PASSWORD?.trim() &&
+      process.env.ADMIN_SESSION_SECRET?.trim()
+  );
+  return configured || process.env.NODE_ENV !== "production";
 }

@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { adminUsername, isAdminPasswordDefault, isAuthed } from "@/lib/auth";
+import {
+  adminUsername,
+  hasAdminAuthConfiguration,
+  isAdminPasswordDefault,
+  isAuthed,
+} from "@/lib/auth";
 import LoginForm from "@/components/LoginForm";
 import { LogoMark } from "@/components/brand/Logo";
 
@@ -51,10 +56,26 @@ export default async function LoginPage() {
                 Sign in to view leads, subscribers and site analytics.
               </p>
             </div>
-            <LoginForm
-              showHint={isAdminPasswordDefault()}
-              defaultUsername={adminUsername()}
-            />
+            {hasAdminAuthConfiguration() ? (
+              <LoginForm
+                showHint={isAdminPasswordDefault()}
+                defaultUsername={adminUsername()}
+              />
+            ) : (
+              <div
+                role="status"
+                className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-4 text-sm leading-relaxed text-amber-900"
+              >
+                <p className="font-semibold">Admin sign-in needs configuration.</p>
+                <p className="mt-1">
+                  In Railway, open this service&apos;s <strong>Variables</strong> tab and set
+                  {" "}<code className="font-semibold">ADMIN_USERNAME</code>,{" "}
+                  <code className="font-semibold">ADMIN_PASSWORD</code>, and{" "}
+                  <code className="font-semibold">ADMIN_SESSION_SECRET</code>. Then redeploy
+                  the service.
+                </p>
+              </div>
+            )}
             <p className="mt-6 text-center text-xs text-slate-400">
               Protected area — authorized team members only.
             </p>

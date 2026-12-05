@@ -1,8 +1,24 @@
-import { adminPassword, adminUsername, sessionCookieHeader, sessionToken } from "@/lib/auth";
+import {
+  adminPassword,
+  adminUsername,
+  hasAdminAuthConfiguration,
+  sessionCookieHeader,
+  sessionToken,
+} from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
+  if (!hasAdminAuthConfiguration()) {
+    return Response.json(
+      {
+        ok: false,
+        error: "Admin sign-in is not configured. Set the Railway auth variables and redeploy.",
+      },
+      { status: 503 }
+    );
+  }
+
   let body: { username?: unknown; password?: unknown } = {};
   try {
     body = await req.json();
