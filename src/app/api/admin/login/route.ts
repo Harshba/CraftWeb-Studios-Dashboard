@@ -42,8 +42,20 @@ export async function POST(req: Request) {
     );
   }
 
-  const token = await sessionToken();
-  return Response.json({ ok: true }, {
-    headers: { "Set-Cookie": sessionCookieHeader(token) },
-  });
+  try {
+    const token = await sessionToken();
+    return Response.json(
+      { ok: true },
+      { headers: { "Set-Cookie": sessionCookieHeader(token) } }
+    );
+  } catch (error) {
+    console.error("[admin-login] Failed to create an admin session", error);
+    return Response.json(
+      {
+        ok: false,
+        error: "Admin sign-in could not create a session. Check ADMIN_SESSION_SECRET in Railway and redeploy.",
+      },
+      { status: 503 }
+    );
+  }
 }

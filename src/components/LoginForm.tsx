@@ -34,7 +34,12 @@ export default function LoginForm({
         router.replace("/admin");
         router.refresh();
       } else {
-        setError(data.error ?? "Login failed. Please try again.");
+        setError(
+          data.error ??
+            (res.status >= 500
+              ? "The sign-in service hit a server error. Check the Railway deployment logs and confirm its auth variables are set."
+              : "Login failed. Please try again.")
+        );
         setLoading(false);
       }
     } catch {
